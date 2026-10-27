@@ -1,0 +1,17 @@
+{
+  "name": "ivory-grid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Editorial design rules, tokens, components, and layout examples",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:pages": "python3 scripts/build-pages.py",
+    "export": "node scripts/export.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "new-style": "node scripts/new-style.mjs"
+  }
+}

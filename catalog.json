@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "default_style": "ivory-grid",
+  "styles": [
+    {
+      "id": "ivory-grid",
+      "name": "Ivory Grid",
+      "version": "0.1.0",
+      "status": "ready",
+      "description": "아이보리·먹색·올리브, 명조 제목과 비대칭 격자의 에디토리얼 스타일",
+      "media": [
+        "blog",
+        "webapp",
+        "carousel"
+      ],
+      "design": "styles/ivory-grid/DESIGN.md",
+      "example": "examples/ivory-grid",
+      "preview": "previews/ivory-grid/v0.1.0/overview-desktop.jpg"
+    }
+  ]
+}
