@@ -52,6 +52,7 @@ export function readDesign(entry) {
 export function tokenCss(entry, design, dark, darkEffects) {
   const values = [
     ...Object.entries(design.colors).map(([k,v])=>`  --color-${k}: ${v};`),
+    ...Object.entries(design.layout || {}).map(([k,v])=>`  --layout-${k}: ${v};`),
     ...Object.entries(design.spacing).map(([k,v])=>`  --space-${k}: ${v};`),
     ...Object.entries(design.rounded).map(([k,v])=>`  --radius-${k}: ${v};`),
     ...Object.entries(design.effects || {}).map(([k,v])=>`  --effect-${k}: ${v};`),

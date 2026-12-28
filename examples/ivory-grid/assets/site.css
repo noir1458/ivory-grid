@@ -214,3 +214,9 @@ html[data-reading=large] .prose { font-size:22px; line-height:1.95; }
 .live-preview strong { margin-top:12px; }
 .live-preview>p:last-child { margin-top:8px; }
 .i-size:hover { border-color:var(--color-accent); }
+
+@media(min-width:701px) {
+  .compact .brand { font-size:44px; }
+  .compact.masthead { padding-top:22px; }
+  .compact .masthead-top { padding-bottom:14px; }
+}

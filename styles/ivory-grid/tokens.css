@@ -16,6 +16,13 @@
   --color-code-background: #282b22;
   --color-code-text: #f2efdf;
   --color-accent-text: #5c6642;
+  --layout-page: 1200px;
+  --layout-reading: 720px;
+  --layout-reading-large: 22px;
+  --layout-leading: 1.9;
+  --layout-edge: 48px;
+  --layout-edge-min: 20px;
+  --layout-section: 64px;
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 12px;

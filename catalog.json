@@ -5,9 +5,9 @@
     {
       "id": "ivory-grid",
       "name": "Ivory Grid",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "ready",
-      "description": "명조 제목과 고딕 본문, 종이색과 올리브색을 사용하는 편집 디자인 시스템입니다",
+      "description": "책 표지 서식 배포 랜딩과 검색·본문이 있는 정적 블로그를 생성하는 디자인 시스템입니다.",
       "media": [
         "blog",
         "webapp",
@@ -15,7 +15,7 @@
       ],
       "design": "styles/ivory-grid/DESIGN.md",
       "example": "examples/ivory-grid",
-      "preview": "previews/ivory-grid/v0.2.0/first-look.jpg"
+      "preview": "previews/ivory-grid/v0.3.0/landing-desktop.jpg"
     }
   ]
 }
