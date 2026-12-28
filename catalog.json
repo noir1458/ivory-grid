@@ -5,9 +5,9 @@
     {
       "id": "ivory-grid",
       "name": "Ivory Grid",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "ready",
-      "description": "아이보리·먹색·올리브, 명조 제목과 비대칭 격자의 에디토리얼 스타일",
+      "description": "명조 제목과 고딕 본문, 종이색과 올리브색을 사용하는 편집 디자인 시스템입니다",
       "media": [
         "blog",
         "webapp",
@@ -15,7 +15,7 @@
       ],
       "design": "styles/ivory-grid/DESIGN.md",
       "example": "examples/ivory-grid",
-      "preview": "previews/ivory-grid/v0.1.0/overview-desktop.jpg"
+      "preview": "previews/ivory-grid/v0.2.0/first-look.jpg"
     }
   ]
 }

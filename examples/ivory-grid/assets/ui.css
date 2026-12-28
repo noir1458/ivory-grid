@@ -45,3 +45,14 @@ summary{cursor:pointer;font-weight:700}
 details p{margin-top:16px;color:var(--color-muted);font-size:15px}
 @media(max-width:700px){h1{font-size:36px}h2{font-size:28px}.i-button{padding:10px 18px}.i-notice{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 편집 지면과 읽기 도구 */
+.i-size { min-height:44px; padding:0 12px; border:1px solid var(--color-control-border); background:transparent; color:var(--color-text); font-size:14px; }
+.i-size[aria-pressed=false] span { display:none; }
+.i-size[aria-pressed=true] { color:var(--color-on-accent); background:var(--color-accent); }
+.standfirst { font-size:18px; line-height:1.9; color:var(--color-muted); }
+.short-story { border-top:1px solid var(--color-text); padding:20px 0; }
+.short-story h2 { font-size:clamp(26px,2.6vw,36px); margin:12px 0; }
+.short-story h2 a { display:flex; justify-content:space-between; text-decoration:none; }
+.short-story h2 span { font:20px/1.8 var(--font-body); }
+.short-story p { color:var(--color-muted); font-size:16px; }

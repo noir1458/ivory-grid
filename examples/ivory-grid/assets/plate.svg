@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 548">
+  <title>종이색, 먹색, 올리브로 구성한 아치와 나뭇가지</title>
+  <defs>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#21261c" stroke-width="1.5" d="M1 0v5"/>
+    </pattern>
+    <path id="leaf" d="M0 0Q29 -29 108 -3Q57 18 0 0"/>
+    <g id="sprig" fill="#24271c">
+      <path fill="none" stroke="#24271c" stroke-width="3" d="M0 0Q-4 -128 50 -278"/>
+      <use href="#leaf" transform="translate(0 -24) rotate(-36) scale(1.16 .95)"/>
+      <use href="#leaf" transform="translate(2 -62) rotate(-133) scale(1.14 .92)"/>
+      <use href="#leaf" transform="translate(9 -99) rotate(-53) scale(1.05 1)"/>
+      <use href="#leaf" transform="translate(16 -133) rotate(-122) scale(1.06 .91)"/>
+      <use href="#leaf" transform="translate(22 -173) rotate(-39) scale(.84 .78)"/>
+      <use href="#leaf" transform="translate(30 -202) rotate(-110) scale(.85 .7)"/>
+      <use href="#leaf" transform="translate(41 -244) rotate(-65) scale(.89 .65)"/>
+      <ellipse cx="28" cy="-136" rx="9" ry="15" transform="rotate(16 28 -136)"/>
+      <ellipse cx="12" cy="-80" rx="8" ry="14" transform="rotate(26 12 -80)"/>
+    </g>
+  </defs>
+  <rect width="850" height="548" fill="#d9d6c1"/>
+  <path fill="#69734d" d="M0 0h850v295Q451 165 0 416Z"/>
+  <circle cx="589" cy="141" r="79" fill="#f5f1e8"/>
+  <path fill="#b0b191" d="M310 298Q542 240 850 113v266H310Z"/>
+  <path fill="url(#hatch)" d="M320 340Q730 352 850 200v178H320Z"/>
+  <path fill="#25281e" d="M0 0H235C339 0 419 88 419 191V548H0Z"/>
+  <path fill="#f5f1e8" fill-rule="evenodd" d="M0 0H188A188 188 0 0 1 376 188V548H0Z M85 548V201a103 103 0 0 1 206 0v347Z"/>
+  <path fill="#9ca17f" d="M107 548V207Q107 123 200 99Q291 110 291 201V548Z"/>
+  <path fill="#69734d" d="M107 548V365L291 236V548Z"/>
+  <path fill="#272a20" d="M0 548V381L291 548ZM400 548V350H850V548Z"/>
+  <path fill="#f5f1e8" d="M291 548v-28h46v-28h46v-28h46v-28h46v-28h46v-28h46v-28h46v-28h237v224Z"/>
+  <path fill="#69734d" d="M613 324H850V548H353Z"/>
+  <path fill="url(#hatch)" d="M613 324H850V548H353Z"/>
+  <g transform="translate(877 600)">
+    <path d="M4 0Q-172 -214 -175 -456" stroke="#22251a" stroke-width="8" fill="none"/>
+    <use href="#sprig" transform="translate(-74 -116) rotate(-66) scale(1.06)"/>
+    <use href="#sprig" transform="translate(-118 -227) rotate(-50) scale(.87)"/>
+    <use href="#sprig" transform="translate(-156 -319) rotate(-12) scale(.9)"/>
+    <use href="#sprig" transform="translate(-90 -145) rotate(22) scale(1.28)"/>
+    <use href="#sprig" transform="translate(-46 -63) rotate(-88) scale(1.3)"/>
+  </g>
+  <rect width="850" height="548" opacity=".3" filter="url(#paper)" style="mix-blend-mode:multiply"/>
+</svg>
