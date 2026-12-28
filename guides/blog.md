@@ -6,4 +6,8 @@ DESIGN.md와 examples/ivory-grid/documents.html, article.html을 함께 읽는�
 
 대표 삽화와 글을 열두 칸 중 일곱 칸과 다섯 칸에 배치했습니다. 모바일에서는 제목과 읽기 링크부터 보여줍니다. 첫 화면 아래의 디자인 견본을 열면 색상과 서체, 격자를 확인할 수 있습니다.
 
-[본문 예시](../examples/ivory-grid/article.html)에서 ‘글자 확대’를 켜면 다음 글도 22px로 표시됩니다. [확대 화면 미리보기](../previews/ivory-grid/v0.2.0/reading-large.jpg)
+[본문 예시](../examples/ivory-grid/article.html)에서 ‘글자 확대’를 켜면 다음 글도 22px로 표시됩니다. [확대 화면 미리보기](../previews/ivory-grid/v0.3.0/reading-large.jpg)
+
+## 실제 적용
+
+[사이트 만들기](start.md)에서 글 목록과 본문의 입력 형식과 재사용 방법을 확인한다.

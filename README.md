@@ -1,18 +1,38 @@
 # Ivory Grid
 
-명조 제목과 고딕 본문, 종이색과 올리브색을 사용하는 편집 디자인 시스템입니다. 대표 글과 두 편의 짧은 글로 한 호의 지면을 구성합니다.
+책과 전시를 소개하는 페이지, 편집자가 글의 비중을 정하는 블로그, 긴 산문에 쓸 수 있습니다. 제품 정보나 글을 입력하면 정적 HTML과 CSS가 생성됩니다.
 
-`ivory-grid` · **v0.2.0** · 정적 HTML / CSS / JavaScript
+`ivory-grid` · **v0.3.0** · Node.js 20 이상 · 기본 생성에 외부 의존성 없음
 
-![Ivory Grid — 이번 호](previews/ivory-grid/v0.2.0/first-look.jpg)
+![Ivory Grid 랜딩 페이지](previews/ivory-grid/v0.3.0/landing-desktop.jpg)
 
-[전체 화면](previews/ivory-grid/v0.2.0/overview-desktop.jpg) · [모바일 화면](previews/ivory-grid/v0.2.0/overview-mobile.jpg) · [디자인 문서](previews/ivory-grid/v0.2.0/documents-desktop.jpg) · [모바일 문서](previews/ivory-grid/v0.2.0/documents-mobile.jpg) · [어두운 테마](previews/ivory-grid/v0.2.0/documents-dark.jpg) · [컴포넌트](previews/ivory-grid/v0.2.0/components-desktop.jpg) · [카드뉴스](previews/ivory-grid/v0.2.0/carousel-desktop.jpg) · [격자선 표시](previews/ivory-grid/v0.2.0/grid-guides.jpg)
+[모바일 랜딩](previews/ivory-grid/v0.3.0/landing-mobile.jpg) · [블로그 목록](previews/ivory-grid/v0.3.0/journal-desktop.jpg) · [모바일 블로그](previews/ivory-grid/v0.3.0/journal-mobile.jpg) · [글 본문](previews/ivory-grid/v0.3.0/post-margin-desktop.jpg)
+
+## 바로 사용하기
+
+```sh
+npm run starter -- landing dist/landing
+npm run starter -- blog dist/blog
+```
+
+각 출력 폴더의 `index.html`을 열어 보세요. 폴더 전체를 독립적으로 사용할 수 있습니다. [사용 가이드](guides/start.md)에서 짧은 AI 지시 예시, 자신의 글을 넣는 방법, 색과 이미지를 바꾸는 방법을 확인하세요.
+
+| 용도 | 입력 | 결과 |
+| --- | --- | --- |
+| 랜딩 | [제품과 행동](starters/landing.json) | [표지 서식 배포](examples/ivory-grid/landing.html) |
+| 블로그 | [발행 정보와 글](starters/blog.json) | [검색 목록](examples/ivory-grid/journal.html) · [본문](examples/ivory-grid/post-margin.html) |
+
+## 디자인 도구와 문서
+
+![Ivory Grid — 이번 호](previews/ivory-grid/v0.3.0/first-look.jpg)
+
+[전체 화면](previews/ivory-grid/v0.3.0/overview-desktop.jpg) · [모바일 화면](previews/ivory-grid/v0.3.0/overview-mobile.jpg) · [디자인 문서](previews/ivory-grid/v0.3.0/documents-desktop.jpg) · [모바일 문서](previews/ivory-grid/v0.3.0/documents-mobile.jpg) · [어두운 테마](previews/ivory-grid/v0.3.0/documents-dark.jpg) · [컴포넌트](previews/ivory-grid/v0.3.0/components-desktop.jpg) · [카드뉴스](previews/ivory-grid/v0.3.0/carousel-desktop.jpg) · [격자선 표시](previews/ivory-grid/v0.3.0/grid-guides.jpg)
 
 ## 이번 호
 
 대표 삽화와 글을 열두 칸 중 일곱 칸과 다섯 칸에 배치했습니다. 모바일에서는 제목과 읽기 링크부터 보여줍니다. 첫 화면 아래의 디자인 견본을 열면 색상과 서체, 격자를 확인할 수 있습니다.
 
-[본문 예시](examples/ivory-grid/article.html)에서 ‘글자 확대’를 켜면 다음 글도 22px로 표시됩니다. [확대 화면 미리보기](previews/ivory-grid/v0.2.0/reading-large.jpg)
+[본문 예시](examples/ivory-grid/article.html)에서 ‘글자 확대’를 켜면 다음 글도 22px로 표시됩니다. [확대 화면 미리보기](previews/ivory-grid/v0.3.0/reading-large.jpg)
 
 [The Guardian의 지면 구성](https://design.theguardian.com/)에서 대표 글과 보조 글의 크기, 요약, 배치 기준을 참고했습니다.
 
@@ -51,7 +71,7 @@
 
 폼에서는 지면 이름·분류·표시 범위와 특집 라벨을 바꿔 표지 견본을 만들 수 있습니다. 폼 입력과 테마·격자선 선택은 현재 브라우저에 저장합니다.
 
-![Ivory Grid — 디자인 문서의 본문 구성](previews/ivory-grid/v0.2.0/article-desktop.jpg)
+![Ivory Grid — 디자인 문서의 본문 구성](previews/ivory-grid/v0.3.0/article-desktop.jpg)
 
 ## 실행과 수정
 
@@ -83,7 +103,7 @@ npm test
 | [docs.json](examples/ivory-grid/docs.json) | 디자인 문서 콘텐츠 |
 | `examples/ivory-grid/assets/site.css` | 예시 화면의 배치 |
 | `examples/ivory-grid/downloads/` | DESIGN.md와 카드뉴스 SVG |
-| `previews/ivory-grid/v0.2.0/` | 실제 화면 캡처 |
+| `previews/ivory-grid/v0.3.0/` | 실제 화면 캡처 |
 | [guides](guides/) | 문서·웹 UI·카드뉴스 적용 기준 |
 | [catalog.json](catalog.json) | 스타일 ID·버전·경로 |
 

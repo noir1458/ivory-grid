@@ -1,0 +1,14 @@
+/* 프로젝트의 색·간격 재정의는 이 파일에서 관리합니다.
+   강조색과 그 위의 글자색을 함께 정하고 두 테마를 확인하세요. */
+/*
+:root, [data-theme="light"] {
+  --color-accent: #873514;
+  --color-on-accent: #ffffff;
+  --color-focus: #873514;
+}
+[data-theme="dark"] {
+  --color-accent: #ffc09d;
+  --color-on-accent: #29150b;
+  --color-focus: #ffc09d;
+}
+*/

@@ -81,6 +81,7 @@ async function check(browser) {
   await at('[type=reset]').click();
   await page.waitForFunction(() => !document.querySelector('[data-preview-tag]').hidden);
   await size(1440);
+  await checkStarters({ page, open, size, at });
   await open('index');
   await checkDesign({ page, open, size, shot, at });
   assert.deepEqual(errors, []);
@@ -133,4 +134,41 @@ async function checkDesign({ page, open, shot, at }) {
   await open(docs);
   await at('[data-search]').fill('font');
   assert.equal(await at('[data-post]:visible').count(), 1);
+}
+
+async function checkStarters({ page, open, size, at }) {
+  await size(390);
+  await open('journal');
+  const input = at('search input');
+  await input.fill('일치하지 않는 검색');
+  assert.equal(await at('.s-entry:visible').count(), 0);
+  await at('[data-reset]').click();
+  assert(await input.evaluate(el => el === document.activeElement));
+  assert.equal(await at('.s-entry:visible').count(), 3);
+  const target = at('.s-entry h2 a').last();
+  const title = await target.textContent();
+  await input.fill(title);
+  assert.equal(await at('.s-entry:visible').count(), 1);
+  await target.click();
+  await page.waitForURL('**/post-*.html');
+  assert.equal(await at('h1').textContent(), title);
+  await at('[data-size]').click();
+  await at('[data-mode]').click();
+  const previousURL = page.url();
+  await at('.s-more a').last().click();
+  await page.waitForURL(url => url.href !== previousURL);
+  await page.waitForFunction(() => document.querySelector('[data-size]')?.getAttribute('aria-pressed') === 'true');
+  assert.equal(await at('.s-section p').first().evaluate(el => getComputedStyle(el).fontSize), '22px');
+  assert.equal(await at('html').getAttribute('data-theme'), other);
+  await at('[data-size]').click();
+  await at('[data-mode]').click();
+  await open('landing');
+  await size(320);
+  await page.keyboard.press('Tab');
+  assert(await at('.s-skip').evaluate(el => document.activeElement === el));
+  assert(await at('.i-proof img').evaluate(img => img.naturalWidth > 0));
+  const [download] = await Promise.all([page.waitForEvent('download'), at('.s-pitch a').click()]);
+  assert.equal(download.suggestedFilename(), 'cover.svg');
+  assert.deepEqual(fs.readFileSync(await download.path()), fs.readFileSync(path.join(base, 'assets/cover.svg')));
+  await size(1440);
 }
