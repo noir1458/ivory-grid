@@ -48,6 +48,7 @@ details p{margin-top:16px;color:var(--color-muted);font-size:15px}
 
 /* 편집 지면과 읽기 도구 */
 .i-size { min-height:44px; padding:0 12px; border:1px solid var(--color-control-border); background:transparent; color:var(--color-text); font-size:14px; }
+.i-size[aria-pressed=false] span { display:none; }
 .i-size[aria-pressed=true] { color:var(--color-on-accent); background:var(--color-accent); }
 .standfirst { font-size:18px; line-height:1.9; color:var(--color-muted); }
 .short-story { border-top:1px solid var(--color-text); padding:20px 0; }

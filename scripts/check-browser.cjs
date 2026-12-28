@@ -111,6 +111,25 @@ async function checkDesign({ page, open, shot, at }) {
   await page.waitForURL('**/article-type.html');
   assert.equal(await at('.prose').evaluate(el => getComputedStyle(el).fontSize), '22px');
   await shot('reading-large', false);
+
+  await open('components');
+  const toggle = at('[data-size]');
+  const marker = toggle.locator('[aria-hidden=true]');
+  const fill = () => toggle.evaluate(el => getComputedStyle(el).backgroundColor);
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+  assert(await marker.isVisible());
+  const pressed = await fill();
+  await toggle.click();
+  assert.equal(await toggle.getAttribute('aria-pressed'), 'false');
+  assert(await marker.isHidden());
+  await page.reload();
+  assert.notEqual(await fill(), pressed);
+  assert.equal(await at('.prose').evaluate(el => getComputedStyle(el).fontSize), '18px');
+  await toggle.click();
+  await page.reload();
+  assert.equal(await fill(), pressed);
+  assert(await marker.isVisible());
+  assert.equal(await at('.prose').evaluate(el => getComputedStyle(el).fontSize), '22px');
   await open(docs);
   await at('[data-search]').fill('font');
   assert.equal(await at('[data-post]:visible').count(), 1);
