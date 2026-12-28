@@ -50,7 +50,7 @@
     const query = search?.value.trim().toLocaleLowerCase('ko-KR') || '';
     let count = 0;
     posts.forEach(post => {
-      const match = (category === 'all' || post.dataset.category === category) && (!query || post.textContent.toLocaleLowerCase('ko-KR').includes(query));
+      const match = (category === 'all' || post.dataset.category === category) && (!query || post.dataset.keywords.toLocaleLowerCase('ko-KR').includes(query));
       post.hidden = !match;
       if (match) count++;
     });
@@ -70,6 +70,19 @@
     filterPosts(); search.focus();
   });
   if (posts.length) filterPosts();
+
+  const sizeButton = document.querySelector('[data-size]');
+  function setSize(large) {
+    root.dataset.reading = large ? 'large' : 'normal';
+    sizeButton.setAttribute('aria-pressed', String(large));
+  }
+  if (sizeButton) {
+    try { setSize(localStorage.getItem('ivory-grid-reading') === 'large'); } catch {}
+    sizeButton.addEventListener('click', () => {
+      setSize(root.dataset.reading !== 'large');
+      try { localStorage.setItem('ivory-grid-reading', root.dataset.reading); } catch {}
+    });
+  }
 
   const gridButton = document.querySelector('[data-grid-toggle]');
   function updateGrid() {
@@ -92,7 +105,11 @@
     const previewName = document.querySelector('[data-preview-name]');
     const previewTag = document.querySelector('[data-preview-tag]');
     function preview() {
-      previewName.textContent = name.value.trim() || '기본 컴포넌트';
+      const category = form.querySelector('[name=category]');
+      const scope = form.querySelector('[name=visibility]:checked');
+      const detail = document.querySelector('[data-preview-detail]');
+      if (detail) detail.textContent = category.selectedOptions[0].text + ' · ' + scope.closest('label').textContent.trim();
+      previewName.textContent = name.value.trim() || '올리브 특별호';
       previewTag.hidden = !form.querySelector('[name=notice]').checked;
     }
     try {
@@ -127,5 +144,4 @@
       setTimeout(() => { name.removeAttribute('aria-invalid'); name.setAttribute('aria-describedby','name-help'); error.hidden = true; preview(); announce(formStatus,'데모 입력을 초기화했어요.'); }, 0);
     });
   }
-  document.querySelector('[data-demo-action]')?.addEventListener('click', () => announce(document.querySelector('[data-action-status]'), '✓ 버튼이 동작했어요. 폼에서도 저장을 시험해 보세요.'));
 })();

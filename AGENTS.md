@@ -1,6 +1,6 @@
 # Ivory Grid
 
-`catalog.json`과 `styles/ivory-grid/DESIGN.md`에서 스타일 ID·버전·경로를 확인한다. 현재 스타일은 Ivory Grid 0.1.0이다.
+`catalog.json`과 `styles/ivory-grid/DESIGN.md`에서 스타일 ID·버전·경로를 확인한다. 현재 스타일은 Ivory Grid 0.2.0이다.
 
 1. 선택한 스타일 문서와 매체별 guides를 먼저 읽는다. 다른 스타일을 임의로 섞지 않는다.
 2. 정확한 값은 DESIGN.md, 공통 UI는 styles/ivory-grid/components.css가 원본이다. 생성 CSS는 직접 수정하지 않는다.
